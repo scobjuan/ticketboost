@@ -23,18 +23,20 @@ Decisions go to `.agents/decisions/`, reusable knowledge to `.agents/KNOWLEDGE.m
 
 ## Next steps (max 20)
 
-1. Ask the owner to approve: push and merge `docs/release-0.1.0`; merge PR #23 (development dependencies,
-   checks passing on 2026-11-27); delete the merged branches on GitHub (`docs/release-ready`,
-   `build/plugin-logo`, `ci/stylelint`, `test/group-assignment`, `docs/pre-release`).
-2. Owner: submit `plugin.xml` (raw URL on `main`) to the GLPI marketplace; optionally set the repository
-   homepage to the documentation site.
+1. Restate the whole question to the owner (postponed on 2026-11-27 to 2026-11-28), options: A) push and
+   merge `docs/release-0.1.0`, merge PR #23 (development dependencies, checks passing on 2026-11-27) and
+   delete the merged branches on GitHub (`docs/release-ready`, `build/plugin-logo`, `ci/stylelint`,
+   `test/group-assignment`, `docs/pre-release`); B) only the notes; C) nothing for now.
+2. Owner, planned for 2026-11-28: submit the raw URL of `plugin.xml` to the GLPI plugin catalog, then ask
+   for the marketplace by email (steps in KNOWLEDGE, "Tooling learnings"; an English draft of the email was
+   offered). Optionally set the repository homepage to the documentation site.
 3. After 0.1.0, candidates: skip the bootstrap request on the login page (it answers 401); delete the
    preference row when a user is purged; `ActorSearch` scans at most 100 users and the assignee check
    ignores account validity dates; solution templates (ADR 0022).
 
 ## Blockers and waiting on owner (max 10)
 
-- The approvals and the marketplace submission in "Next steps" 1 and 2.
+- The answer to "Next steps" 1 and the catalog submission in "Next steps" 2.
 
 ## Open questions (max 10)
 
@@ -64,7 +66,8 @@ Decisions go to `.agents/decisions/`, reusable knowledge to `.agents/KNOWLEDGE.m
 - 2026-11-27 Merged #18 and #20 to #22, protected `main`, accepted ADR 0023 and 0024, checked the final
   package on clean installs. Stopped at: release not published.
 - 2026-11-27 Owner reviewed the package by hand and approved: merged PR #3, published 0.1.0, checked the
-  published asset. Stopped at: notes committed locally. Next: "Next steps" 1.
+  published asset, explained the catalog submission. Stopped at: owner ended the session; notes only in
+  the local branch. Next: "Next steps" 1.
 
 ## ADR index
 

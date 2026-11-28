@@ -214,6 +214,14 @@ that become false. Format: `path` `signature` - purpose.
 ## Tooling learnings
 
 - The ruleset on `main` names the 10 CI jobs: renaming or adding a job means updating the ruleset too.
+- Publishing on GLPI takes two steps (developer tutorial, "Publishing your plugin", read 2026-11-27):
+  register at https://plugins.glpi-project.org and submit the raw URL of `plugin.xml` (`#/submit`, reviewed
+  by Teclib); once listed, request the marketplace by email to glpi@teclib.com.
+- To check a release before merging it, build the exact future tree with
+  `git merge-tree --write-tree origin/main <release branch>`, then `git archive <tree>` into an empty
+  directory and run the release job steps there.
+- The development containers mount the repository, which has no root `logo.png`: only an installed archive
+  shows the logo, so review a release on clean containers (playbook `release.md`, step 5).
 - While Playwright runs from the repository mount, prepare other branches in a `git worktree`.
 - Right after a PR is opened `gh pr checks --watch` fails with "no checks reported": wait until
   `gh run list --branch <branch>` returns an id, then use `gh run watch <id> --exit-status`.
