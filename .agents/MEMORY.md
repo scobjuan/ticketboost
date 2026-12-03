@@ -1,6 +1,6 @@
 # Project memory (max 250 lines, prune every session)
 
-Updated: 2026-11-27 | Version: 0.1.0 (released) | Phase: 7 done
+Updated: 2026-12-03 | Version: 0.1.0 (released) | Phase: 7 done
 
 Live state for the next session. Keep it short and current; git keeps the history.
 Decisions go to `.agents/decisions/`, reusable knowledge to `.agents/KNOWLEDGE.md`.
@@ -12,6 +12,7 @@ Decisions go to `.agents/decisions/`, reusable knowledge to `.agents/KNOWLEDGE.m
 - Published asset checked: both archives identical and equal to the build checked before merging; clean install
   on GLPI 11.0.12 and 12.0.1, logo in the plugin list, e2e 196 passed, no plugin lines in the PHP log,
   uninstall left no table, setting or right.
+- Listed in the GLPI plugin catalog (owner checked on 2026-12-03); not yet in the in-app marketplace.
 - `main` is protected by a ruleset (pull request, 10 required checks, linear history, squash only).
 - Facts the code relies on: two bundles (ADR 0019); use `Rights::has()` (int in GLPI 11, bool in 12).
 - Commits carry no `Co-Authored-By` trailers and PR texts no tool footer (RULES.md), even when a tool
@@ -27,16 +28,16 @@ Decisions go to `.agents/decisions/`, reusable knowledge to `.agents/KNOWLEDGE.m
    merge `docs/release-0.1.0`, merge PR #23 (development dependencies, checks passing on 2026-11-27) and
    delete the merged branches on GitHub (`docs/release-ready`, `build/plugin-logo`, `ci/stylelint`,
    `test/group-assignment`, `docs/pre-release`); B) only the notes; C) nothing for now.
-2. Owner, planned for 2026-11-28: submit the raw URL of `plugin.xml` to the GLPI plugin catalog, then ask
-   for the marketplace by email (steps in KNOWLEDGE, "Tooling learnings"; an English draft of the email was
-   offered). Optionally set the repository homepage to the documentation site.
+2. Catalog listing done (2026-12-03). The owner asks for the marketplace by email to glpi@teclib.com (steps
+   in KNOWLEDGE, "Tooling learnings"; English draft given again on 2026-12-03). Optionally set the repository
+   homepage to the documentation site.
 3. After 0.1.0, candidates: skip the bootstrap request on the login page (it answers 401); delete the
    preference row when a user is purged; `ActorSearch` scans at most 100 users and the assignee check
    ignores account validity dates; solution templates (ADR 0022).
 
 ## Blockers and waiting on owner (max 10)
 
-- The answer to "Next steps" 1 and the catalog submission in "Next steps" 2.
+- The answer to "Next steps" 1; the owner's marketplace email, then Teclib's answer ("Next steps" 2).
 
 ## Open questions (max 10)
 
@@ -59,7 +60,6 @@ Decisions go to `.agents/decisions/`, reusable knowledge to `.agents/KNOWLEDGE.m
 
 ## Session log (max 40)
 
-- 2026-11-25 Phase 6b implemented, verified on all browsers and merged (#15).
 - 2026-11-25 Phase 7: accessibility and body cap merged (#16, #17); owner decided ADR 0021 and 0022.
 - 2026-11-25 Release preparation in PR #18, checked on clean GLPI installs. Stopped at: owner ended the
   session before merging. Next: "Next steps" 1.
@@ -68,6 +68,8 @@ Decisions go to `.agents/decisions/`, reusable knowledge to `.agents/KNOWLEDGE.m
 - 2026-11-27 Owner reviewed the package by hand and approved: merged PR #3, published 0.1.0, checked the
   published asset, explained the catalog submission. Stopped at: owner ended the session; notes only in
   the local branch. Next: "Next steps" 1.
+- 2026-12-03 Owner confirmed the catalog listing; gave the marketplace email draft and an announcement post
+  draft (outside the repository). Stopped at: waiting on the owner. Next: "Next steps" 1.
 
 ## ADR index
 
