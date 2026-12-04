@@ -252,6 +252,9 @@ that become false. Format: `path` `signature` - purpose.
   regex classes (`/\p{M}/gu`) or write the escape from a script.
 - The bundle size check measures only what `main.ts` imports; until Phase 2 wires
   `startApp`, measure the full app with a temporary entry (about 6.5 KB gzip in Phase 1).
+- Recording a demo with the Chrome screencast (CDP `Page.startScreencast`): frames arrive only on repaint, so a
+  static page stops sending them; toggle a 1 px fixed element every frame. GLPI 12 shows the ticket timeline
+  only after the page `load`: wait for its text, not for `data-ticketboost-panel`.
 - Prettier must not format `docs/`: it breaks MkDocs admonition indentation.
 - Running the GLPI CI image as root (rootless podman) needs `--allow-superuser` for the
   console; `scripts/php-ci.sh` adds it automatically.

@@ -24,10 +24,11 @@ Decisions go to `.agents/decisions/`, reusable knowledge to `.agents/KNOWLEDGE.m
 
 ## Next steps (max 20)
 
-1. Restate the whole question to the owner (postponed on 2026-11-27 to 2026-11-28), options: A) push and
-   merge `docs/release-0.1.0`, merge PR #23 (development dependencies, checks passing on 2026-11-27) and
-   delete the merged branches on GitHub (`docs/release-ready`, `build/plugin-logo`, `ci/stylelint`,
-   `test/group-assignment`, `docs/pre-release`); B) only the notes; C) nothing for now.
+1. Owner chose option A on 2026-12-03: push and merge `docs/release-0.1.0` (PR title
+   `docs(agents): record the 0.1.0 release and the catalog listing`), merge PR #25 (Dependabot replaced #23 with it
+   on 2026-12-03: 10 minor and patch development updates, 10 checks passing), delete the merged branches on GitHub
+   (`docs/release-ready`, `build/plugin-logo`, `ci/stylelint`, `test/group-assignment`, `docs/pre-release`). The
+   agent's permission check refused the push: the owner allows it or runs the push, then the rest follows.
 2. Catalog listing done (2026-12-03). The owner asks for the marketplace by email to glpi@teclib.com (steps
    in KNOWLEDGE, "Tooling learnings"; English draft given again on 2026-12-03). Optionally set the repository
    homepage to the documentation site.
@@ -37,7 +38,7 @@ Decisions go to `.agents/decisions/`, reusable knowledge to `.agents/KNOWLEDGE.m
 
 ## Blockers and waiting on owner (max 10)
 
-- The answer to "Next steps" 1; the owner's marketplace email, then Teclib's answer ("Next steps" 2).
+- Permission to push for "Next steps" 1; the owner's marketplace email, then Teclib's answer ("Next steps" 2).
 
 ## Open questions (max 10)
 
@@ -46,8 +47,9 @@ Decisions go to `.agents/decisions/`, reusable knowledge to `.agents/KNOWLEDGE.m
 
 ## Environment status (max 15)
 
-- Host: Arch Linux (kernel 7.3.4), Node 24, pnpm 12.16.1, podman 6.1.4, podman-compose 1.6.0, msgfmt; no
-  PHP, no Docker. Development containers stopped (data kept): `make up`, then `make install-plugin`.
+- Host: Arch Linux (kernel 7.3.4), Node 24, pnpm 12.16.1, podman 6.1.4, podman-compose 1.6.0, msgfmt, ffmpeg; no
+  PHP, no Docker. Development containers running since 2026-12-03; GLPI 12 also holds announcement demo data
+  outside the seed (users `laura`, `martin`, `carlos`, five tickets requested by `carlos`): `make reset` drops it.
 - Throwaway containers `tbrel-glpi11`, `tbrel-glpi12`, `tbrel-db`, `tbrel-docs` (ports 8111 to 8113) and
   network `tbrel`, used for the owner's manual review, still running on 2026-11-27: the owner removes them.
 - Images pulled: mariadb:10.11, glpi/glpi:11.0.12 and 12.0.1, githubactions-glpi-apache php-8.2-glpi-11.0.x
@@ -60,7 +62,6 @@ Decisions go to `.agents/decisions/`, reusable knowledge to `.agents/KNOWLEDGE.m
 
 ## Session log (max 40)
 
-- 2026-11-25 Phase 7: accessibility and body cap merged (#16, #17); owner decided ADR 0021 and 0022.
 - 2026-11-25 Release preparation in PR #18, checked on clean GLPI installs. Stopped at: owner ended the
   session before merging. Next: "Next steps" 1.
 - 2026-11-27 Merged #18 and #20 to #22, protected `main`, accepted ADR 0023 and 0024, checked the final
@@ -70,6 +71,8 @@ Decisions go to `.agents/decisions/`, reusable knowledge to `.agents/KNOWLEDGE.m
   the local branch. Next: "Next steps" 1.
 - 2026-12-03 Owner confirmed the catalog listing; gave the marketplace email draft and an announcement post
   draft (outside the repository). Stopped at: waiting on the owner. Next: "Next steps" 1.
+- 2026-12-03 Owner chose option A; push refused by the agent's permission check. Made the 27 s announcement
+  video outside the repository. Stopped at: push not allowed. Next: "Next steps" 1.
 
 ## ADR index
 
