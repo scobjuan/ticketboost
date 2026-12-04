@@ -12,7 +12,9 @@ Decisions go to `.agents/decisions/`, reusable knowledge to `.agents/KNOWLEDGE.m
 - Published asset checked: both archives identical and equal to the build checked before merging; clean install
   on GLPI 11.0.12 and 12.0.1, logo in the plugin list, e2e 196 passed, no plugin lines in the PHP log,
   uninstall left no table, setting or right.
-- Listed in the GLPI plugin catalog (owner checked on 2026-12-03); not yet in the in-app marketplace.
+- Listed in the GLPI plugin catalog (owner checked on 2026-12-03); not yet in the in-app marketplace. The owner
+  announced it on LinkedIn on 2026-12-03 (post and video kept outside the repository).
+- 2026-12-03: notes merged (#26), development dependencies merged (#25, replaced #23), merged branches deleted.
 - `main` is protected by a ruleset (pull request, 10 required checks, linear history, squash only).
 - Facts the code relies on: two bundles (ADR 0019); use `Rights::has()` (int in GLPI 11, bool in 12).
 - Commits carry no `Co-Authored-By` trailers and PR texts no tool footer (RULES.md), even when a tool
@@ -20,25 +22,20 @@ Decisions go to `.agents/decisions/`, reusable knowledge to `.agents/KNOWLEDGE.m
 
 ## In progress (max 10)
 
-- Branch `docs/release-0.1.0`: these notes. Local commit; push and merge it with the owner's approval.
+- None.
 
 ## Next steps (max 20)
 
-1. Owner chose option A on 2026-12-03: push and merge `docs/release-0.1.0` (PR title
-   `docs(agents): record the 0.1.0 release and the catalog listing`), merge PR #25 (Dependabot replaced #23 with it
-   on 2026-12-03: 10 minor and patch development updates, 10 checks passing), delete the merged branches on GitHub
-   (`docs/release-ready`, `build/plugin-logo`, `ci/stylelint`, `test/group-assignment`, `docs/pre-release`). The
-   agent's permission check refused the push: the owner allows it or runs the push, then the rest follows.
-2. Catalog listing done (2026-12-03). The owner asks for the marketplace by email to glpi@teclib.com (steps
+1. Catalog listing done (2026-12-03). The owner asks for the marketplace by email to glpi@teclib.com (steps
    in KNOWLEDGE, "Tooling learnings"; English draft given again on 2026-12-03). Optionally set the repository
    homepage to the documentation site.
-3. After 0.1.0, candidates: skip the bootstrap request on the login page (it answers 401); delete the
+2. After 0.1.0, candidates: skip the bootstrap request on the login page (it answers 401); delete the
    preference row when a user is purged; `ActorSearch` scans at most 100 users and the assignee check
    ignores account validity dates; solution templates (ADR 0022).
 
 ## Blockers and waiting on owner (max 10)
 
-- Permission to push for "Next steps" 1; the owner's marketplace email, then Teclib's answer ("Next steps" 2).
+- The owner's marketplace email, then Teclib's answer ("Next steps" 1).
 
 ## Open questions (max 10)
 
@@ -70,9 +67,9 @@ Decisions go to `.agents/decisions/`, reusable knowledge to `.agents/KNOWLEDGE.m
   published asset, explained the catalog submission. Stopped at: owner ended the session; notes only in
   the local branch. Next: "Next steps" 1.
 - 2026-12-03 Owner confirmed the catalog listing; gave the marketplace email draft and an announcement post
-  draft (outside the repository). Stopped at: waiting on the owner. Next: "Next steps" 1.
-- 2026-12-03 Owner chose option A; push refused by the agent's permission check. Made the 27 s announcement
-  video outside the repository. Stopped at: push not allowed. Next: "Next steps" 1.
+  draft (outside the repository). Stopped at: waiting on the owner.
+- 2026-12-03 Owner chose option A: merged #25 and #26, deleted the five merged branches. Made the 27 s
+  announcement video outside the repository. Stopped at: nothing pending in the repository. Next: "Next steps" 1.
 
 ## ADR index
 
